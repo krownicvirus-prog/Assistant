@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>My Assistant</h1>
+  <button id="talk">🎤 Talk</button>
+  <p id="you"></p>
+  <p id="bot"></p>
+
+<script>
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const listener = new Recognition();
+listener.lang = "en-US";
+
+function speak(text) {
+  document.getElementById("bot").textContent = "Assistant: " + text;
+  speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+}
+
+function reply(words) {
+  words = words.toLowerCase();
+  if (words.includes("hello")) return "Hi Ajook! How can I help?";
+  if (words.includes("time")) return "It is " + new Date().toLocaleTimeString();
+  if (words.includes("your name")) return "I don't have a name yet. Give me one!";
+  return "I don't understand that yet. Teach me!";
+}
+
+listener.onresult = function (event) {
+  const words = event.results[0][0].transcript;
+  document.getElementById("you").textContent = "You: " + words;
+  speak(reply(words));
+};
+
+document.getElementById("talk").onclick = function () {
+  listener.start();
+};
+</script>
+</body>
+</html>
